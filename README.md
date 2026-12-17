@@ -1,21 +1,32 @@
 # Sistema de Reportes QUALTUM
 
-Sistema web en PHP para la gestión, firma y descarga de reportes de inspección/supervisión. Permite a inspectores y supervisores registrar, actualizar y exportar reportes en PDF.
+Sistema web desarrollado en PHP y MySQL/MariaDB para el registro, control, firma y descarga en PDF de reportes de inspección.
 
-## Funcionalidades principales
-- Autenticación de usuarios con roles (inspector / supervisor).
-- Registro y actualización de áreas y reportes.
-- Firma de reportes.
-- Descarga de reportes en PDF (incluye integración con FPDF).
-- Logout y control de sesiones.
+Funcionalidades principales
+- Inicio de sesión con roles (**inspector** y **supervisor**).
+- Registro de usuarios e inspectores.
+- Gestión de áreas, líneas y partes inspeccionadas.
+- Registro y actualización de reportes (piezas OK, scrap, horarios, condiciones).
+- Firma de reportes por parte del supervisor.
+- Descarga de reportes en formato PDF (`descargar_pdf.php`).
+- Control de sesiones y cierre de sesión (`logout.php`).
 
-## Tecnologías utilizadas
-- **Backend:** PHP
-- **Base de datos:** MySQL / MariaDB (ajusta según corresponda)
-- **Frontend:** HTML, CSS, JavaScript (si aplica)
-- **Librerías:** FPDF (para generación de PDF)
+Tecnologías utilizadas
+- **Backend:** PHP 8
+- **Base de datos:** MySQL / MariaDB (`qualtum`)
+- **Frontend:** HTML, CSS, JavaScript
+- **Generación de PDF:** FPDF / PHP
 
-## Instalación y ejecución local
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/imadrigalvan/SISTEMA_REPORTES_QUALTUM_2.git
+Estructura del proyecto
+```text
+SISTEMA_REPORTES_QUALTUM_2/
+├── assets/               # Recursos estáticos (CSS, JS, imágenes, firmas)
+├── controllers/          # Lógica de controladores
+├── database/
+│   └── qualtum.sql       # Script de estructura y datos de la base de datos
+├── includes/             # Conexión a BD y funciones comunes
+├── views/                # Vistas del sistema
+├── descargar_pdf.php     # Generación/descarga de reportes en PDF
+├── index.php             # Página principal / login
+├── logout.php            # Cierre de sesión
+└── registro.php          # Registro de usuarios
